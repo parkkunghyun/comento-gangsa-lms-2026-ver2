@@ -136,7 +136,7 @@ export default function InstructorFeedbackPage() {
             <button
               type="submit"
               disabled={submitting || !improvementText.trim()}
-              className="w-full sm:w-auto min-w-[140px] px-6 py-3 bg-gray-800 text-white text-sm font-medium rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="w-full sm:w-auto min-w-[140px] px-6 py-3 bg-potens-black text-white text-sm font-medium rounded-full hover:bg-[#2a2a2e] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {submitting ? (
                 <span className="inline-flex items-center gap-2">

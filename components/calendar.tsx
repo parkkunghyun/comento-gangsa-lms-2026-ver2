@@ -234,7 +234,7 @@ export default function Calendar({
           </div>
           <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-sky-500" />
+              <span className="w-2 h-2 rounded-full bg-potens-navy" />
               기업교육
             </span>
             {!educationOnly && (
@@ -262,7 +262,7 @@ export default function Calendar({
                 <div
                   key={day}
                   className={`text-center text-[11px] font-semibold py-1.5 ${
-                    index === 0 ? 'text-red-500' : index === 6 ? 'text-indigo-500/80' : 'text-gray-500'
+                    index === 0 ? 'text-red-500' : index === 6 ? 'text-potens-navy/70' : 'text-gray-500'
                   }`}
                 >
                   {day}
@@ -358,17 +358,17 @@ export default function Calendar({
                       aspect-square min-h-[52px] flex flex-col rounded-lg transition-all duration-200 relative overflow-hidden
                       ${!isCurrentMonth ? 'text-gray-300 bg-gray-50/50' : 'text-gray-800'}
                       ${isToday && !isSelected && !hasEvents && !hasEducationDate && !hasBlockedDate && !hasPreferredDate
-                        ? 'bg-amber-50 border-2 border-amber-300 font-semibold ring-1 ring-amber-200/50'
+                        ? 'bg-potens-orange/5 border-2 border-potens-orange/60 font-semibold'
                         : ''}
                       ${isSelected
-                        ? 'bg-gray-800 text-white shadow-lg ring-2 ring-gray-800 ring-offset-2 scale-[1.02]'
+                        ? 'bg-potens-navy text-white shadow-lg ring-2 ring-potens-navy ring-offset-2 scale-[1.02]'
                         : ''}
                       ${
                         (hasEducationDate || hasEducationEvents) &&
                         !isSelected &&
                         !isToday &&
                         isCurrentMonth
-                          ? 'bg-sky-50 hover:bg-sky-100 border border-sky-200/60'
+                          ? 'bg-[#eef0f8] hover:bg-[#e3e6f3] border border-potens-navy/15'
                           : ''
                       }
                       ${
@@ -473,7 +473,7 @@ export default function Calendar({
                         <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 bg-white text-[10px] font-semibold rounded border border-gray-200 text-gray-700">
                           <span
                             className={`w-1 h-1 rounded-full ${
-                              !isPersonal ? 'bg-sky-500' : isPreferred ? 'bg-emerald-600' : 'bg-gray-800'
+                              !isPersonal ? 'bg-potens-navy' : isPreferred ? 'bg-emerald-600' : 'bg-potens-orange'
                             }`}
                           />
                           {!isPersonal ? '기업교육' : isPreferred ? '강의 선호' : '강의 불가'}

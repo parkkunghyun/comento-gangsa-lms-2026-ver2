@@ -77,7 +77,7 @@ export default function InstructorRecruitmentPage() {
               type="text"
               value={projectName}
               onChange={(e) => setProjectName(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-potens-navy focus:border-potens-navy"
               placeholder="프로젝트명을 입력하세요"
             />
           </div>
@@ -91,7 +91,7 @@ export default function InstructorRecruitmentPage() {
           <button
             onClick={handleComplete}
             disabled={loading}
-            className="w-full px-4 py-2 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2 bg-potens-black text-white rounded-full font-medium hover:bg-[#2a2a2e] focus:outline-none focus:ring-2 focus:ring-black/20 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? '처리 중...' : '섭외 완료'}
           </button>

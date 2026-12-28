@@ -43,27 +43,28 @@
   }
 
   .potens-panel {
-    @apply bg-white border border-potens-line;
+    @apply bg-white border border-black/[0.07] rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.04)];
   }
 
   .potens-divider {
-    @apply border-potens-line;
+    @apply border-black/[0.07];
   }
 
   .potens-btn-primary {
-    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-potens-orange
-      transition-colors duration-soft hover:bg-[#d95800] focus:outline-none focus-visible:ring-2 focus-visible:ring-potens-orange/40;
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium text-white bg-potens-black
+      transition-colors duration-soft hover:bg-[#2a2a2e] focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20
+      disabled:bg-[#d4d4d8] disabled:cursor-not-allowed;
   }
 
   .potens-btn-secondary {
-    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-potens-navy bg-white border border-potens-line
-      transition-colors duration-soft hover:bg-[#f7f8fc] focus:outline-none focus-visible:ring-2 focus-visible:ring-potens-navy/20;
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium text-potens-black bg-white border border-black/[0.1]
+      transition-colors duration-soft hover:bg-black/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-black/10;
   }
 
   .potens-input {
-    @apply w-full border border-potens-line bg-white px-3 py-2 text-sm text-potens-black
-      placeholder:text-[#9a9a9a] transition-colors duration-soft
-      focus:outline-none focus:border-potens-navy;
+    @apply w-full rounded-xl border border-black/[0.1] bg-white px-3.5 py-2.5 text-sm text-potens-black
+      placeholder:text-[#a1a1aa] transition duration-soft
+      focus:outline-none focus:border-potens-black focus:ring-4 focus:ring-black/[0.06];
   }
 
   .potens-accent-num {
@@ -77,5 +78,46 @@
   .potens-brand::after {
     content: '.';
     color: var(--potens-orange);
+  }
+}
+
+/* 페이지마다 직접 쓴 카드·입력 스타일을 앱 화면 안에서 일괄로 부드럽게.
+   base 레이어라서 각 페이지의 hover/focus 등 변형 유틸리티가 여전히 우선한다. */
+@layer base {
+  .app-main .border-potens-line,
+  .app-main .border-gray-200,
+  .app-main .border-gray-300 {
+    border-color: rgb(0 0 0 / 0.08);
+  }
+
+  .app-main .divide-potens-line > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgb(0 0 0 / 0.08);
+  }
+
+  .app-main .bg-white.border:not(td):not(th):not(tr) {
+    border-radius: 0.875rem;
+  }
+
+  .app-main
+    :is(
+      input[type='text'],
+      input[type='email'],
+      input[type='number'],
+      input[type='password'],
+      input[type='date'],
+      input[type='time'],
+      input[type='search'],
+      input:not([type]),
+      select,
+      textarea
+    ) {
+    border-radius: 0.625rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .app-main :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--potens-black);
+    box-shadow: 0 0 0 4px rgb(0 0 0 / 0.06);
   }
 }

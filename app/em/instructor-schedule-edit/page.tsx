@@ -188,14 +188,14 @@ export default function EMInstructorScheduleEditPage() {
 
   return (
     <div className="space-y-4 pb-6">
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3">
+      <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3">
         <h1 className="text-lg font-bold text-gray-900">강사 일정 수정하기</h1>
         <p className="text-xs text-gray-500">
           강사를 선택하고 날짜를 눌러 강의 불가(X)를 체크하거나 해제한 뒤 확인을 누르면 적용됩니다.
         </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3">
+      <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3">
         <label className="block text-xs font-semibold text-gray-600 mb-2">강사 선택</label>
         <select
           value={selectedInstructor}
@@ -224,7 +224,7 @@ export default function EMInstructorScheduleEditPage() {
       )}
 
       {selectedInstructor && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-4">
+        <div className="bg-white rounded-2xl border border-black/[0.07] p-4">
           <div className="flex items-center justify-between mb-4">
             <button
               onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
@@ -249,13 +249,13 @@ export default function EMInstructorScheduleEditPage() {
 
           <div className="flex flex-wrap items-center gap-4 mb-3 text-[11px] text-gray-500">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-gray-700" /> 강의 불가
+              <span className="w-3 h-3 rounded bg-potens-orange" /> 강의 불가
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded bg-emerald-100 border border-emerald-300" /> 강의 선호
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" /> 기업교육 일정
+              <span className="w-1.5 h-1.5 rounded-full bg-potens-navy" /> 기업교육 일정
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded border-2 border-dashed border-orange-400" /> 저장 전 변경
@@ -298,7 +298,7 @@ export default function EMInstructorScheduleEditPage() {
                       className={`
                         relative min-h-[72px] flex flex-col items-start p-1.5 rounded-lg text-left transition-all
                         ${!isCurrentMonth ? 'text-gray-300 cursor-not-allowed' : ''}
-                        ${isCurrentMonth && isBlocked ? 'bg-gray-700 text-white' : ''}
+                        ${isCurrentMonth && isBlocked ? 'bg-potens-orange text-white' : ''}
                         ${isCurrentMonth && !isBlocked && isPreferred ? 'bg-emerald-50 border border-emerald-200 text-gray-800' : ''}
                         ${isCurrentMonth && !isBlocked && !isPreferred ? 'hover:bg-gray-50 text-gray-700 border border-gray-100' : ''}
                         ${isCurrentMonth && isChanged ? 'outline outline-2 outline-dashed outline-orange-400' : ''}
@@ -307,8 +307,8 @@ export default function EMInstructorScheduleEditPage() {
                     >
                       <span className="text-sm font-medium">{date.getDate()}</span>
                       {isCurrentMonth && education.length > 0 && (
-                        <span className={`mt-auto flex items-center gap-1 text-[10px] ${isBlocked ? 'text-gray-200' : 'text-blue-600'}`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${isBlocked ? 'bg-gray-200' : 'bg-blue-500'}`} />
+                        <span className={`mt-auto flex items-center gap-1 text-[10px] ${isBlocked ? 'text-gray-200' : 'text-potens-navy'}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${isBlocked ? 'bg-gray-200' : 'bg-potens-navy'}`} />
                           교육 {education.length}
                         </span>
                       )}
@@ -350,7 +350,7 @@ export default function EMInstructorScheduleEditPage() {
                 type="button"
                 onClick={handleApply}
                 disabled={saving || !hasChanges}
-                className="px-5 py-2 text-sm font-medium text-white bg-gray-800 rounded-md hover:bg-gray-700 disabled:opacity-50 disabled:pointer-events-none"
+                className="px-5 py-2 text-sm font-medium text-white bg-potens-black rounded-full hover:bg-[#2a2a2e] disabled:opacity-50 disabled:pointer-events-none"
               >
                 {saving ? '적용 중...' : '확인'}
               </button>

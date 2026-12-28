@@ -54,7 +54,7 @@ export default function EMFeedbackPage() {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+      <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-16 text-gray-500">
             <div className="w-10 h-10 border-4 border-gray-200 border-t-gray-600 rounded-full animate-spin mb-4" />
@@ -181,7 +181,7 @@ export default function EMFeedbackPage() {
               <button
                 type="button"
                 onClick={() => setDetailRow(null)}
-                className="px-4 py-2 bg-gray-800 text-white text-sm font-medium rounded-lg hover:bg-gray-700 transition-colors"
+                className="px-4 py-2 bg-potens-black text-white text-sm font-medium rounded-full hover:bg-[#2a2a2e] transition-colors"
               >
                 닫기
               </button>

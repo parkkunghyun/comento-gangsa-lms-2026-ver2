@@ -192,7 +192,7 @@ export default function ResetPinPage() {
                 className={`w-full py-3 px-4 rounded-lg text-sm font-medium text-white transition-all duration-200 ${
                   loading
                     ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-gray-900 hover:bg-gray-800 active:scale-[0.98] shadow-lg hover:shadow-xl'
+                    : 'bg-potens-black hover:bg-[#2a2a2e] active:scale-[0.98]'
                 }`}
               >
                 {loading ? (

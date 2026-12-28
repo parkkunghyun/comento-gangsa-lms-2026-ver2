@@ -284,9 +284,9 @@ export default function EMSettlementPage() {
   return (
     <div className="space-y-6 pb-8">
       {/* 헤더 */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+      <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-potens-navy rounded-xl flex items-center justify-center">
             <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -299,7 +299,7 @@ export default function EMSettlementPage() {
       </div>
 
       {Object.keys(allSettlements).length === 0 ? (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-16 text-center">
+        <div className="bg-white rounded-2xl border border-black/[0.07] p-16 text-center">
           <div className="flex flex-col items-center gap-4">
             <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
               <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -312,10 +312,10 @@ export default function EMSettlementPage() {
       ) : (
         <>
           {/* 전체 정산 금액 및 그래프 */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+          <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
             <div className="mb-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-potens-navy rounded-lg flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
@@ -328,27 +328,27 @@ export default function EMSettlementPage() {
               </div>
             </div>
             {totalMonthlyData.length > 0 && (
-              <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+              <div className="bg-[#fafafb] rounded-xl p-4">
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={totalMonthlyData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#efeff2" opacity={0.5} />
                     <XAxis 
                       dataKey="month" 
-                      stroke="#6b7280" 
+                      stroke="#b4b4ba" 
                       fontSize={12}
-                      tick={{ fill: '#4b5563', fontWeight: 500 }}
+                      tick={{ fill: '#6b6b72', fontWeight: 500 }}
                     />
                     <YAxis 
-                      stroke="#6b7280" 
+                      stroke="#b4b4ba" 
                       fontSize={12} 
                       tickFormatter={formatCurrency}
-                      tick={{ fill: '#4b5563', fontWeight: 500 }}
+                      tick={{ fill: '#6b6b72', fontWeight: 500 }}
                     />
                     <Tooltip
                       formatter={(value: number) => formatCurrency(value)}
                       contentStyle={{
                         backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                        border: '1px solid #e5e7eb',
+                        border: '1px solid #efeff2',
                         borderRadius: '10px',
                         fontSize: '13px',
                         fontWeight: 600,
@@ -359,9 +359,9 @@ export default function EMSettlementPage() {
                     <Line
                       type="monotone"
                       dataKey="amount"
-                      stroke="#111827"
+                      stroke="#15237A"
                       strokeWidth={3}
-                      dot={{ fill: '#111827', r: 5, strokeWidth: 2, stroke: '#fff' }}
+                      dot={{ fill: '#15237A', r: 5, strokeWidth: 2, stroke: '#fff' }}
                       activeDot={{ r: 7, strokeWidth: 2, stroke: '#fff' }}
                     />
                   </LineChart>
@@ -374,39 +374,39 @@ export default function EMSettlementPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* 저번달 상위 강사 */}
             {topLastMonth.length > 0 && (
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+              <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
                 <div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                       </svg>
                     </div>
                     <h2 className="text-lg font-semibold text-gray-900">저번달 정산 상위 3명</h2>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-5 border border-gray-200 mb-4">
+                  <div className="bg-[#fafafb] rounded-xl p-5 mb-4">
                     <ResponsiveContainer width="100%" height={250}>
                       <BarChart data={topLastMonth} margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.3} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#efeff2" opacity={0.3} />
                         <XAxis 
                           dataKey="name" 
-                          stroke="#4b5563" 
+                          stroke="#6b6b72" 
                           fontSize={11}
-                          tick={{ fill: '#1e293b', fontWeight: 600 }}
-                          axisLine={{ stroke: '#94a3b8', strokeWidth: 1.5 }}
+                          tick={{ fill: '#4a4a4f', fontWeight: 600 }}
+                          axisLine={{ stroke: '#e5e5ea', strokeWidth: 1.5 }}
                         />
                         <YAxis 
-                          stroke="#4b5563" 
+                          stroke="#6b6b72" 
                           fontSize={11} 
                           tickFormatter={formatCurrency}
-                          tick={{ fill: '#1e293b', fontWeight: 600 }}
-                          axisLine={{ stroke: '#94a3b8', strokeWidth: 1.5 }}
+                          tick={{ fill: '#4a4a4f', fontWeight: 600 }}
+                          axisLine={{ stroke: '#e5e5ea', strokeWidth: 1.5 }}
                         />
                         <Tooltip
                           formatter={(value: number) => formatCurrency(value)}
                           contentStyle={{
                             backgroundColor: 'rgba(255, 255, 255, 0.98)',
-                            border: '1px solid #e5e7eb',
+                            border: '1px solid #efeff2',
                             borderRadius: '10px',
                             fontSize: '12px',
                             fontWeight: 600,
@@ -416,7 +416,7 @@ export default function EMSettlementPage() {
                         />
                         <Bar
                           dataKey="lastMonthAmount"
-                          fill="#374151"
+                          fill="#15237A"
                           radius={[8, 8, 0, 0]}
                           onClick={(data) => setSelectedInstructor(data.name)}
                           style={{ cursor: 'pointer' }}
@@ -434,7 +434,7 @@ export default function EMSettlementPage() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                          <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center text-white font-bold text-sm">
                             {idx + 1}
                           </div>
                           <div className="text-sm font-semibold text-gray-900">
@@ -453,39 +453,39 @@ export default function EMSettlementPage() {
 
             {/* 최근 3개월 상위 강사 */}
             {topLast3Months.length > 0 && (
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+              <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
                 <div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                       </svg>
                     </div>
                     <h2 className="text-lg font-semibold text-gray-900">최근 3개월 정산 상위 3명</h2>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-5 border border-gray-200 mb-4">
+                  <div className="bg-[#fafafb] rounded-xl p-5 mb-4">
                     <ResponsiveContainer width="100%" height={250}>
                       <BarChart data={topLast3Months} margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" opacity={0.3} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#efeff2" opacity={0.3} />
                         <XAxis 
                           dataKey="name" 
-                          stroke="#4b5563" 
+                          stroke="#6b6b72" 
                           fontSize={11}
-                          tick={{ fill: '#1e293b', fontWeight: 600 }}
-                          axisLine={{ stroke: '#94a3b8', strokeWidth: 1.5 }}
+                          tick={{ fill: '#4a4a4f', fontWeight: 600 }}
+                          axisLine={{ stroke: '#e5e5ea', strokeWidth: 1.5 }}
                         />
                         <YAxis 
-                          stroke="#4b5563" 
+                          stroke="#6b6b72" 
                           fontSize={11} 
                           tickFormatter={formatCurrency}
-                          tick={{ fill: '#1e293b', fontWeight: 600 }}
-                          axisLine={{ stroke: '#94a3b8', strokeWidth: 1.5 }}
+                          tick={{ fill: '#4a4a4f', fontWeight: 600 }}
+                          axisLine={{ stroke: '#e5e5ea', strokeWidth: 1.5 }}
                         />
                         <Tooltip
                           formatter={(value: number) => formatCurrency(value)}
                           contentStyle={{
                             backgroundColor: 'rgba(255, 255, 255, 0.98)',
-                            border: '1px solid #e5e7eb',
+                            border: '1px solid #efeff2',
                             borderRadius: '10px',
                             fontSize: '12px',
                             fontWeight: 600,
@@ -495,7 +495,7 @@ export default function EMSettlementPage() {
                         />
                         <Bar
                           dataKey="last3MonthsAmount"
-                          fill="#6b7280"
+                          fill="#F26300"
                           radius={[8, 8, 0, 0]}
                           onClick={(data) => setSelectedInstructor(data.name)}
                           style={{ cursor: 'pointer' }}
@@ -513,7 +513,7 @@ export default function EMSettlementPage() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                          <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center text-white font-bold text-sm">
                             {idx + 1}
                           </div>
                           <div className="text-sm font-semibold text-gray-900">
@@ -532,9 +532,9 @@ export default function EMSettlementPage() {
           </div>
 
           {/* 모든 강사별 정산 (그래프와 가격만) */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+          <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-potens-navy rounded-lg flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
@@ -564,27 +564,27 @@ export default function EMSettlementPage() {
                         </div>
                       </div>
                       {monthlyData.length > 0 && (
-                        <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                        <div className="bg-[#fafafb] rounded-xl p-3">
                           <ResponsiveContainer width="100%" height={200}>
                             <LineChart data={monthlyData}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+                              <CartesianGrid strokeDasharray="3 3" stroke="#efeff2" opacity={0.5} />
                               <XAxis 
                                 dataKey="month" 
-                                stroke="#6b7280" 
+                                stroke="#b4b4ba" 
                                 fontSize={11}
-                                tick={{ fill: '#4b5563', fontWeight: 500 }}
+                                tick={{ fill: '#6b6b72', fontWeight: 500 }}
                               />
                               <YAxis 
-                                stroke="#6b7280" 
+                                stroke="#b4b4ba" 
                                 fontSize={11} 
                                 tickFormatter={formatCurrency}
-                                tick={{ fill: '#4b5563', fontWeight: 500 }}
+                                tick={{ fill: '#6b6b72', fontWeight: 500 }}
                               />
                               <Tooltip
                                 formatter={(value: number) => formatCurrency(value)}
                                 contentStyle={{
                                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                                  border: '1px solid #e5e7eb',
+                                  border: '1px solid #efeff2',
                                   borderRadius: '10px',
                                   fontSize: '11px',
                                   fontWeight: 600,
@@ -595,9 +595,9 @@ export default function EMSettlementPage() {
                               <Line
                                 type="monotone"
                                 dataKey="amount"
-                                stroke="#111827"
+                                stroke="#15237A"
                                 strokeWidth={3}
-                                dot={{ fill: '#111827', r: 4, strokeWidth: 2, stroke: '#fff' }}
+                                dot={{ fill: '#15237A', r: 4, strokeWidth: 2, stroke: '#fff' }}
                                 activeDot={{ r: 6, strokeWidth: 2, stroke: '#fff' }}
                               />
                             </LineChart>
@@ -612,7 +612,7 @@ export default function EMSettlementPage() {
 
           {/* 선택된 강사 상세 정보 */}
           {selectedInstructor && (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+            <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <h2 className="text-lg font-semibold text-gray-900">{selectedInstructor} 정산 상세</h2>
@@ -629,9 +629,9 @@ export default function EMSettlementPage() {
 
               {/* 요약 정보 */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <div className="bg-[#fafafb] rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -645,9 +645,9 @@ export default function EMSettlementPage() {
                     원
                   </div>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <div className="bg-[#fafafb] rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                       </svg>
@@ -661,9 +661,9 @@ export default function EMSettlementPage() {
                     원
                   </div>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <div className="bg-[#fafafb] rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
@@ -683,34 +683,34 @@ export default function EMSettlementPage() {
               {selectedInstructorMonthlyData.length > 0 && (
                 <div className="mb-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center">
                       <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                       </svg>
                     </div>
                     <h3 className="text-base font-bold text-gray-900">월별 정산 추이</h3>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                  <div className="bg-[#fafafb] rounded-xl p-4">
                     <ResponsiveContainer width="100%" height={250}>
                       <LineChart data={selectedInstructorMonthlyData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#efeff2" opacity={0.5} />
                         <XAxis 
                           dataKey="month" 
-                          stroke="#6b7280" 
+                          stroke="#b4b4ba" 
                           fontSize={12}
-                          tick={{ fill: '#4b5563', fontWeight: 500 }}
+                          tick={{ fill: '#6b6b72', fontWeight: 500 }}
                         />
                         <YAxis 
-                          stroke="#6b7280" 
+                          stroke="#b4b4ba" 
                           fontSize={12} 
                           tickFormatter={formatCurrency}
-                          tick={{ fill: '#4b5563', fontWeight: 500 }}
+                          tick={{ fill: '#6b6b72', fontWeight: 500 }}
                         />
                         <Tooltip
                           formatter={(value: number) => formatCurrency(value)}
                           contentStyle={{
                             backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                            border: '1px solid #e5e7eb',
+                            border: '1px solid #efeff2',
                             borderRadius: '10px',
                             fontSize: '12px',
                             fontWeight: 600,
@@ -721,9 +721,9 @@ export default function EMSettlementPage() {
                         <Line
                           type="monotone"
                           dataKey="amount"
-                          stroke="#111827"
+                          stroke="#15237A"
                           strokeWidth={3}
-                          dot={{ fill: '#111827', r: 5, strokeWidth: 2, stroke: '#fff' }}
+                          dot={{ fill: '#15237A', r: 5, strokeWidth: 2, stroke: '#fff' }}
                           activeDot={{ r: 7, strokeWidth: 2, stroke: '#fff' }}
                         />
                       </LineChart>
@@ -735,7 +735,7 @@ export default function EMSettlementPage() {
               {/* 상세 정산 내역 (정산일과 금액만) */}
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+                  <div className="w-8 h-8 bg-potens-navy rounded-lg flex items-center justify-center">
                     <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>

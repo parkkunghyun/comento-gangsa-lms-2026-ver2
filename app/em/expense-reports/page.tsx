@@ -113,7 +113,7 @@ export default function EMExpenseReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 강사 목록 */}
         <div className="lg:col-span-1">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+          <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">강사 목록</h2>
             {instructors.length === 0 ? (
               <p className="text-sm text-gray-500 text-center py-8">등록된 지출결의서가 없습니다</p>
@@ -160,7 +160,7 @@ export default function EMExpenseReportsPage() {
           {selectedInstructorData ? (
             <div className="space-y-6">
               {/* 월 선택 */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+              <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
                 <h2 className="text-lg font-semibold text-gray-800 mb-4">
                   {selectedInstructorData.name} - 월별 선택
                 </h2>
@@ -194,7 +194,7 @@ export default function EMExpenseReportsPage() {
 
               {/* 파일 다운로드 */}
               {selectedMonth && (
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-6">
+                <div className="bg-white rounded-2xl border border-black/[0.07] p-6">
                   <h3 className="text-lg font-semibold text-gray-800 mb-4">
                     {selectedMonth} 지출결의서
                   </h3>
@@ -236,7 +236,7 @@ export default function EMExpenseReportsPage() {
                                     </a>
                                     <button
                                       onClick={() => handleDownload(excelFile.fileId, excelFile.fileName)}
-                                      className="px-4 py-2 text-sm font-medium text-white bg-gray-700 rounded-lg hover:bg-gray-800 transition-colors"
+                                      className="px-4 py-2 text-sm font-medium text-white bg-potens-black rounded-full hover:bg-[#2a2a2e] transition-colors"
                                     >
                                       다운로드
                                     </button>
@@ -279,7 +279,7 @@ export default function EMExpenseReportsPage() {
                                     </a>
                                     <button
                                       onClick={() => handleDownload(zipFile.fileId, zipFile.fileName)}
-                                      className="px-4 py-2 text-sm font-medium text-white bg-gray-700 rounded-lg hover:bg-gray-800 transition-colors"
+                                      className="px-4 py-2 text-sm font-medium text-white bg-potens-black rounded-full hover:bg-[#2a2a2e] transition-colors"
                                     >
                                       다운로드
                                     </button>
@@ -305,7 +305,7 @@ export default function EMExpenseReportsPage() {
               )}
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-12 text-center">
+            <div className="bg-white rounded-2xl border border-black/[0.07] p-12 text-center">
               <svg className="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>

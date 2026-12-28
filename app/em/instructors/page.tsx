@@ -220,7 +220,7 @@ export default function EMInstructorsPage() {
             href={GOOGLE_DRIVE_BASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-2 text-sm font-medium text-white bg-gray-800 rounded-md hover:bg-gray-700"
+            className="px-3 py-2 text-sm font-medium text-white bg-potens-black rounded-full hover:bg-[#2a2a2e]"
           >
             드라이브
           </a>
@@ -285,7 +285,7 @@ export default function EMInstructorsPage() {
                         setSelected(inst);
                         setHideList(false);
                       }}
-                      className={`cursor-pointer ${isSelected ? 'bg-blue-50 border-l-4 border-l-blue-500' : 'hover:bg-gray-50/50'}`}
+                      className={`cursor-pointer ${isSelected ? 'bg-[#eef0f8] border-l-4 border-l-potens-navy' : 'hover:bg-gray-50/50'}`}
                     >
                       <td className="px-3 py-2.5 font-medium text-gray-900">
                         {inst.name || '—'}

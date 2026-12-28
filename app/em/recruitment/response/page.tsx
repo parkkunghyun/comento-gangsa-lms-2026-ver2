@@ -226,7 +226,7 @@ export default function RecruitmentResponsePage() {
           href="https://docs.google.com/spreadsheets/d/1ygeuJ9dIVvbreU2CXTNDXonnew19EjWsJq7FJLMCLW0/edit?gid=1645089402#gid=1645089402"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-blue-600 hover:text-blue-800 mt-2 inline-block"
+          className="text-sm text-potens-navy hover:text-potens-navy mt-2 inline-block"
         >
           📊 Google Sheets에서 열기
         </a>
@@ -243,7 +243,7 @@ export default function RecruitmentResponsePage() {
                 onClick={() => setFilter(status)}
                 className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
                   filter === status
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-potens-navy text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -255,7 +255,7 @@ export default function RecruitmentResponsePage() {
           <button
             onClick={handleRefresh}
             disabled={processing}
-            className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            className="px-4 py-2 bg-potens-navy text-white text-sm font-medium rounded-md hover:bg-[#0f1a5c] disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
           >
             {processing ? (
               <>
@@ -334,7 +334,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 기업명 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 1, request.companyName)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 1 ? (
@@ -347,7 +347,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (
@@ -357,7 +357,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 교육명 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 text-sm text-gray-900 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 text-sm text-gray-900 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 2, request.educationName)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 2 ? (
@@ -370,7 +370,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (
@@ -380,7 +380,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 교육일 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-600 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-600 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 3, request.educationDate)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 3 ? (
@@ -393,7 +393,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (
@@ -403,7 +403,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 멘토명 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 4, request.instructorName)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 4 ? (
@@ -416,7 +416,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (
@@ -426,7 +426,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 상태 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 whitespace-nowrap cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 whitespace-nowrap cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 5, request.status)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 5 ? (
@@ -434,7 +434,7 @@ export default function RecruitmentResponsePage() {
                           value={editValue}
                           onChange={(e) => setEditValue(e.target.value)}
                           onBlur={handleSaveEdit}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         >
                           <option value="REQUESTED">요청됨</option>
@@ -456,7 +456,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 응답일 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-600 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 whitespace-nowrap text-sm text-gray-600 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 6, request.responseDate)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 6 ? (
@@ -469,7 +469,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (
@@ -479,7 +479,7 @@ export default function RecruitmentResponsePage() {
                     
                     {/* 거절사유 - 편집 가능 */}
                     <td
-                      className="px-4 py-3 text-sm text-gray-600 cursor-pointer hover:bg-blue-50"
+                      className="px-4 py-3 text-sm text-gray-600 cursor-pointer hover:bg-[#eef0f8]"
                       onClick={() => handleCellClick(request.rowIndex, 7, request.declineReason)}
                     >
                       {editingCell?.rowIndex === request.rowIndex && editingCell?.columnIndex === 7 ? (
@@ -492,7 +492,7 @@ export default function RecruitmentResponsePage() {
                             if (e.key === 'Enter') handleSaveEdit();
                             if (e.key === 'Escape') handleCancelEdit();
                           }}
-                          className="w-full px-2 py-1 border border-blue-500 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full px-2 py-1 border border-potens-navy rounded focus:outline-none focus:ring-2 focus:ring-potens-navy"
                           autoFocus
                         />
                       ) : (

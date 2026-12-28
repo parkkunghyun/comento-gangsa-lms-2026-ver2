@@ -343,6 +343,24 @@ function ScheduleDatePicker({
   );
 }
 
+function PeriodToggle({ value, onChange }: { value: Period; onChange: (p: Period) => void }) {
+  return (
+    <div className="flex items-center rounded-full bg-[#f1f1f3] p-1">
+      {(['month', '3months'] as const).map((p) => (
+        <button
+          key={p}
+          onClick={() => onChange(p)}
+          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-soft ${
+            value === p ? 'bg-white text-potens-black shadow-sm' : 'text-[#8a8a8f] hover:text-potens-black'
+          }`}
+        >
+          {p === 'month' ? '이번 달' : '3개월'}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function EMDashboardPage() {
   const pathname = usePathname();
   const [user, setUser] = useState<{ role: string; user?: { name: string; email: string } } | null>(null);
@@ -607,7 +625,7 @@ export default function EMDashboardPage() {
 
   const donutData = [
     { name: '외부 강사 참여', value: externalForPeriod, color: '#15237A' },
-    { name: '미참여', value: totalForPeriod - externalForPeriod, color: '#D9D9D9' },
+    { name: '미참여', value: totalForPeriod - externalForPeriod, color: '#e6e7ef' },
   ].filter((d) => d.value > 0);
 
   const inputClass = 'potens-input text-xs py-1.5';
@@ -620,16 +638,16 @@ export default function EMDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6 pb-8 text-[13px]">
+    <div className="space-y-5 pb-8 text-[13px]">
       <div>
-        <h1 className="potens-title text-xl">
+        <p className="text-sm text-[#8a8a8f]">교육 운영 통계를 한눈에 확인하세요.</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-potens-black">
           2026 강사 대시보드<span className="text-potens-orange">.</span>
         </h1>
-        <p className="potens-body text-sm mt-1">교육 운영 통계를 한눈에 확인하세요.</p>
       </div>
 
       {error && (
-        <div className="border border-potens-line px-3 py-2 text-xs text-potens-body bg-white">
+        <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs text-red-600">
           {error}
         </div>
       )}
@@ -643,17 +661,33 @@ export default function EMDashboardPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 border border-potens-line divide-x divide-y md:divide-y-0 divide-potens-line">
-            {statCards.map((card) => (
-              <div key={card.label} className="bg-white p-4">
-                <p className="text-[11px] font-medium text-potens-navy">{card.label}</p>
-                <p className="mt-1.5 text-xl tabular-nums">
-                  <span className="potens-accent-num">{card.value.toLocaleString()}</span>
-                  <span className="text-potens-body text-sm font-normal ml-0.5">{card.suffix}</span>
-                </p>
-                {card.hint ? <p className="text-[11px] text-potens-body mt-1">{card.hint}</p> : null}
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            {statCards.map((card, i) => {
+              const accent = i === 0;
+              return (
+                <div
+                  key={card.label}
+                  className={`rounded-2xl border p-5 ${
+                    accent ? 'border-potens-navy bg-potens-navy text-white' : 'border-black/[0.07] bg-white'
+                  }`}
+                >
+                  <p className={`text-xs font-medium ${accent ? 'text-white/70' : 'text-[#8a8a8f]'}`}>{card.label}</p>
+                  <p className="mt-2 tabular-nums">
+                    <span
+                      className={`text-2xl font-bold tracking-tight ${
+                        accent ? 'text-white' : i === 1 ? 'text-potens-orange' : 'text-potens-black'
+                      }`}
+                    >
+                      {card.value.toLocaleString()}
+                    </span>
+                    <span className={`ml-0.5 text-sm ${accent ? 'text-white/70' : 'text-[#8a8a8f]'}`}>{card.suffix}</span>
+                  </p>
+                  {card.hint ? (
+                    <p className={`mt-1 text-xs ${accent ? 'text-white/70' : 'text-[#8a8a8f]'}`}>{card.hint}</p>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
 
           <div className="potens-panel overflow-hidden">
@@ -662,21 +696,7 @@ export default function EMDashboardPage() {
                 <h2 className="potens-subtitle text-sm">교육 참석 현황</h2>
                 <p className="text-[11px] text-potens-body mt-0.5">{periodLabel} 참여 횟수</p>
               </div>
-              <div className="flex items-center border border-potens-line">
-                {(['month', '3months'] as const).map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => setPeriod(p)}
-                    className={`px-3.5 py-1.5 text-xs font-medium transition-colors duration-soft ${
-                      period === p
-                        ? 'bg-potens-navy text-white'
-                        : 'bg-white text-potens-body hover:text-potens-navy'
-                    }`}
-                  >
-                    {p === 'month' ? '이번 달' : '3개월'}
-                  </button>
-                ))}
-              </div>
+              <PeriodToggle value={period} onChange={setPeriod} />
             </div>
             <div className="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div>
@@ -687,11 +707,11 @@ export default function EMDashboardPage() {
                   <div className="h-40 max-w-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={participationSplit.externalTop5} layout="vertical" margin={{ top: 2, right: 8, left: 4, bottom: 2 }}>
-                        <CartesianGrid strokeDasharray="0" stroke="#D9D9D9" horizontal={false} />
-                        <XAxis type="number" tick={{ fontSize: 9, fill: '#5C5C5C' }} axisLine={{ stroke: '#D9D9D9' }} />
-                        <YAxis type="category" dataKey="name" width={52} tick={{ fontSize: 10, fill: '#5C5C5C' }} axisLine={{ stroke: '#D9D9D9' }} />
-                        <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid #D9D9D9', borderRadius: 0 }} formatter={(value: number) => [`${value}회`, '참여']} />
-                        <Bar dataKey="count" fill="#15237A" name="참여 횟수" barSize={12} />
+                        <CartesianGrid stroke="#efeff2" horizontal={false} />
+                        <XAxis type="number" tick={{ fontSize: 9, fill: '#8a8a8f' }} axisLine={false} tickLine={false} />
+                        <YAxis type="category" dataKey="name" width={52} tick={{ fontSize: 10, fill: '#8a8a8f' }} axisLine={false} tickLine={false} />
+                        <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12 }} formatter={(value: number) => [`${value}회`, '참여']} />
+                        <Bar dataKey="count" fill="#15237A" name="참여 횟수" barSize={12} radius={[0, 6, 6, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -705,11 +725,11 @@ export default function EMDashboardPage() {
                   <div className="h-40 max-w-[280px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={participationSplit.internalTop3} layout="vertical" margin={{ top: 2, right: 8, left: 4, bottom: 2 }}>
-                        <CartesianGrid strokeDasharray="0" stroke="#D9D9D9" horizontal={false} />
-                        <XAxis type="number" tick={{ fontSize: 9, fill: '#5C5C5C' }} axisLine={{ stroke: '#D9D9D9' }} />
-                        <YAxis type="category" dataKey="name" width={52} tick={{ fontSize: 10, fill: '#5C5C5C' }} axisLine={{ stroke: '#D9D9D9' }} />
-                        <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid #D9D9D9', borderRadius: 0 }} formatter={(value: number) => [`${value}회`, '참여']} />
-                        <Bar dataKey="count" fill="#F26300" name="참여 횟수" barSize={12} />
+                        <CartesianGrid stroke="#efeff2" horizontal={false} />
+                        <XAxis type="number" tick={{ fontSize: 9, fill: '#8a8a8f' }} axisLine={false} tickLine={false} />
+                        <YAxis type="category" dataKey="name" width={52} tick={{ fontSize: 10, fill: '#8a8a8f' }} axisLine={false} tickLine={false} />
+                        <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12 }} formatter={(value: number) => [`${value}회`, '참여']} />
+                        <Bar dataKey="count" fill="#F26300" name="참여 횟수" barSize={12} radius={[0, 6, 6, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -729,7 +749,7 @@ export default function EMDashboardPage() {
                               <Cell key={index} fill={entry.color} />
                             ))}
                           </Pie>
-                          <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid #D9D9D9', borderRadius: 0 }} formatter={(v: number) => [`${v}건`, '']} />
+                          <Tooltip contentStyle={{ fontSize: '11px', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12 }} formatter={(v: number) => [`${v}건`, '']} />
                           <Legend wrapperStyle={{ fontSize: '10px' }} iconSize={8} />
                         </PieChart>
                       </ResponsiveContainer>
@@ -759,21 +779,7 @@ export default function EMDashboardPage() {
                   {booking?.totalTentative ?? 0}건
                 </p>
               </div>
-              <div className="flex items-center border border-potens-line">
-                {(['month', '3months'] as const).map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => setBookingPeriod(p)}
-                    className={`px-3.5 py-1.5 text-xs font-medium transition-colors duration-soft ${
-                      bookingPeriod === p
-                        ? 'bg-potens-navy text-white'
-                        : 'bg-white text-potens-body hover:text-potens-navy'
-                    }`}
-                  >
-                    {p === 'month' ? '이번 달' : '3개월'}
-                  </button>
-                ))}
-              </div>
+              <PeriodToggle value={bookingPeriod} onChange={setBookingPeriod} />
             </div>
             <div className="p-5">
               {!booking?.booked.length ? (
@@ -782,23 +788,23 @@ export default function EMDashboardPage() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={booking.booked} margin={{ top: 18, right: 8, left: -16, bottom: 2 }}>
-                      <CartesianGrid strokeDasharray="0" stroke="#D9D9D9" vertical={false} />
+                      <CartesianGrid stroke="#efeff2" vertical={false} />
                       <XAxis
                         dataKey="name"
                         interval={0}
-                        tick={{ fontSize: 10, fill: '#5C5C5C' }}
-                        axisLine={{ stroke: '#D9D9D9' }}
+                        tick={{ fontSize: 10, fill: '#8a8a8f' }}
+                        axisLine={false}
                         tickLine={false}
                       />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 9, fill: '#5C5C5C' }} axisLine={{ stroke: '#D9D9D9' }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 9, fill: '#8a8a8f' }} axisLine={false} tickLine={false} />
                       <Tooltip
-                        cursor={{ fill: '#f7f8fc' }}
-                        contentStyle={{ fontSize: '11px', border: '1px solid #D9D9D9', borderRadius: 0 }}
+                        cursor={{ fill: 'rgba(21,35,122,0.04)' }}
+                        contentStyle={{ fontSize: '11px', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12 }}
                         formatter={(value: number, name: string) => [`${value}건`, name]}
                       />
                       <Legend wrapperStyle={{ fontSize: '10px' }} iconSize={8} />
                       <Bar dataKey="confirmed" stackId="booking" fill="#15237A" name="확정" maxBarSize={32} />
-                      <Bar dataKey="tentative" stackId="booking" fill="#F26300" name="가섭외" maxBarSize={32}>
+                      <Bar dataKey="tentative" stackId="booking" fill="#F26300" name="가섭외" maxBarSize={32} radius={[6, 6, 0, 0]}>
                         <LabelList dataKey="total" position="top" style={{ fontSize: 10, fill: '#15237A', fontWeight: 600 }} />
                       </Bar>
                     </BarChart>
@@ -1019,7 +1025,7 @@ export default function EMDashboardPage() {
                 </p>
               </div>
               {emailResult && (
-                <p className="text-[11px] text-potens-navy bg-potens-bg border border-potens-line px-3 py-2">
+                <p className="text-[11px] text-potens-navy bg-[#f3f4f9] rounded-xl px-3 py-2">
                   {emailResult}
                 </p>
               )}

@@ -177,8 +177,8 @@ export default function RecruitmentDashboardPage() {
         <div className="bg-white border border-gray-200 rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="text-sm text-gray-600">섭외 요청 건수</div>
-            <div className="w-8 h-8 bg-blue-50 rounded flex items-center justify-center">
-              <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 bg-[#eef0f8] rounded flex items-center justify-center">
+              <svg className="w-4 h-4 text-potens-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
             </div>
@@ -216,8 +216,8 @@ export default function RecruitmentDashboardPage() {
         <div className="bg-white border border-gray-200 rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="text-sm text-gray-600">전체 수락율</div>
-            <div className="w-8 h-8 bg-blue-50 rounded flex items-center justify-center">
-              <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-8 h-8 bg-[#eef0f8] rounded flex items-center justify-center">
+              <svg className="w-4 h-4 text-potens-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
@@ -243,13 +243,13 @@ export default function RecruitmentDashboardPage() {
                 <linearGradient id="classCountGradient" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#93c5fd" stopOpacity={0.8} />
                   <stop offset="50%" stopColor="#60a5fa" stopOpacity={0.7} />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.6} />
+                  <stop offset="100%" stopColor="#15237A" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
               <XAxis 
                 dataKey="name"
-                stroke="#6b7280" 
+                stroke="#b4b4ba" 
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -257,7 +257,7 @@ export default function RecruitmentDashboardPage() {
                 angle={0}
               />
               <YAxis 
-                stroke="#6b7280" 
+                stroke="#b4b4ba" 
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -266,7 +266,7 @@ export default function RecruitmentDashboardPage() {
                 formatter={(value: number) => [`${value}건`, '강의 횟수']}
                 contentStyle={{
                   backgroundColor: 'white',
-                  border: '1px solid #e5e7eb',
+                  border: '1px solid #efeff2',
                   borderRadius: '8px',
                   fontSize: '12px',
                   padding: '8px 12px',
@@ -309,7 +309,7 @@ export default function RecruitmentDashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
                 <XAxis 
                   dataKey="name"
-                  stroke="#6b7280" 
+                  stroke="#b4b4ba" 
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -317,7 +317,7 @@ export default function RecruitmentDashboardPage() {
                   angle={0}
                 />
                 <YAxis 
-                  stroke="#6b7280" 
+                  stroke="#b4b4ba" 
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
@@ -331,7 +331,7 @@ export default function RecruitmentDashboardPage() {
                   }}
                   contentStyle={{
                     backgroundColor: 'white',
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid #efeff2',
                     borderRadius: '8px',
                     fontSize: '12px',
                     padding: '8px 12px',
@@ -372,7 +372,7 @@ export default function RecruitmentDashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
                 <XAxis 
                   dataKey="name"
-                  stroke="#6b7280" 
+                  stroke="#b4b4ba" 
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -380,7 +380,7 @@ export default function RecruitmentDashboardPage() {
                   angle={0}
                 />
                 <YAxis 
-                  stroke="#6b7280" 
+                  stroke="#b4b4ba" 
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
@@ -394,7 +394,7 @@ export default function RecruitmentDashboardPage() {
                   }}
                   contentStyle={{
                     backgroundColor: 'white',
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid #efeff2',
                     borderRadius: '8px',
                     fontSize: '12px',
                     padding: '8px 12px',
@@ -431,12 +431,12 @@ export default function RecruitmentDashboardPage() {
             <ResponsiveContainer width="100%" height={250}>
               <LineChart data={monthlyChartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis dataKey="month" stroke="#6b7280" fontSize={12} />
-                <YAxis stroke="#6b7280" fontSize={12} />
+                <XAxis dataKey="month" stroke="#b4b4ba" fontSize={12} />
+                <YAxis stroke="#b4b4ba" fontSize={12} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'white',
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid #efeff2',
                     borderRadius: '6px',
                     fontSize: '12px',
                   }}
@@ -488,13 +488,13 @@ export default function RecruitmentDashboardPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis type="number" stroke="#6b7280" fontSize={12} />
-                <YAxis dataKey="reason" type="category" stroke="#6b7280" fontSize={11} width={180} />
+                <XAxis type="number" stroke="#b4b4ba" fontSize={12} />
+                <YAxis dataKey="reason" type="category" stroke="#b4b4ba" fontSize={11} width={180} />
                 <Tooltip
                   formatter={(value: number) => [`${value}건`, '']}
                   contentStyle={{
                     backgroundColor: 'white',
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid #efeff2',
                     borderRadius: '8px',
                     fontSize: '12px',
                     padding: '8px 12px',
@@ -548,7 +548,7 @@ export default function RecruitmentDashboardPage() {
                     <div className="flex-1">
                       <div className="font-semibold text-gray-900 mb-2 text-base">{instructor.name}</div>
                       <div className="flex items-center gap-4 text-xs text-gray-600">
-                        <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-md font-medium border border-blue-100">
+                        <span className="px-2 py-1 bg-[#eef0f8] text-potens-navy rounded-md font-medium border border-potens-navy/15">
                           최근 3개월 {instructor.last3Months.total}건
                         </span>
                         <span className="px-2 py-1 bg-emerald-50 text-emerald-700 rounded-md font-medium border border-emerald-100">
@@ -608,13 +608,13 @@ export default function RecruitmentDashboardPage() {
                               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
                               <XAxis 
                                 dataKey="month" 
-                                stroke="#6b7280" 
+                                stroke="#b4b4ba" 
                                 fontSize={12}
                                 tickLine={false}
                                 axisLine={false}
                               />
                               <YAxis 
-                                stroke="#6b7280" 
+                                stroke="#b4b4ba" 
                                 fontSize={12}
                                 tickLine={false}
                                 axisLine={false}
@@ -627,7 +627,7 @@ export default function RecruitmentDashboardPage() {
                                 }}
                                 contentStyle={{
                                   backgroundColor: 'white',
-                                  border: '1px solid #e5e7eb',
+                                  border: '1px solid #efeff2',
                                   borderRadius: '8px',
                                   fontSize: '12px',
                                   padding: '8px 12px',
@@ -662,7 +662,7 @@ export default function RecruitmentDashboardPage() {
                       <div className="grid grid-cols-2 gap-5 mb-5">
                         <div className="bg-white rounded-lg border border-gray-200 p-5">
                           <div className="text-xs font-semibold text-gray-600 mb-4 uppercase tracking-wide flex items-center gap-2">
-                            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <div className="w-2 h-2 bg-potens-navy rounded-full"></div>
                             {data.periodLabel}
                           </div>
                           <div className="space-y-3">
@@ -740,7 +740,7 @@ export default function RecruitmentDashboardPage() {
                       <div className="mt-5 flex gap-3">
                         <button
                           onClick={() => handleContactInstructor(instructor.name)}
-                          className="px-4 py-2 text-sm font-semibold text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors"
+                          className="px-4 py-2 text-sm font-semibold text-white bg-potens-black rounded-full hover:bg-[#2a2a2e] transition-colors"
                         >
                           응답 관리
                         </button>

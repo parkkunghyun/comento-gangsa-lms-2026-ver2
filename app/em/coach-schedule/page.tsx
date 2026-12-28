@@ -215,9 +215,9 @@ export default function EMCoachSchedulePage() {
 
   return (
     <div className="space-y-4 pb-6">
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3">
+      <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 bg-gray-900 rounded-lg flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 bg-potens-navy rounded-lg flex items-center justify-center shrink-0">
             <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -231,12 +231,12 @@ export default function EMCoachSchedulePage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-1.5 flex items-center gap-1">
+      <div className="bg-white rounded-2xl border border-black/[0.07] p-1.5 flex items-center gap-1">
         <button
           onClick={() => setViewMode('calendar')}
           className={`flex-1 px-4 py-2 text-xs font-semibold rounded-md transition-all ${
             viewMode === 'calendar'
-              ? 'bg-gray-900 text-white'
+              ? 'bg-potens-navy text-white'
               : 'text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -251,7 +251,7 @@ export default function EMCoachSchedulePage() {
           onClick={() => setViewMode('list')}
           className={`flex-1 px-4 py-2 text-xs font-semibold rounded-md transition-all ${
             viewMode === 'list'
-              ? 'bg-gray-900 text-white'
+              ? 'bg-potens-navy text-white'
               : 'text-gray-600 hover:bg-gray-50'
           }`}
         >
@@ -264,7 +264,7 @@ export default function EMCoachSchedulePage() {
         </button>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3">
+      <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="flex-1 relative min-w-0">
             <input
@@ -293,7 +293,7 @@ export default function EMCoachSchedulePage() {
           )}
         </div>
         {searchQuery && (
-          <div className="mt-2 px-2.5 py-1.5 bg-blue-50 rounded text-xs text-gray-700">
+          <div className="mt-2 px-2.5 py-1.5 bg-[#eef0f8] rounded text-xs text-gray-700">
             검색 결과 <span className="font-semibold text-gray-900">{filteredEvents.length}건</span>
             {viewMode === 'calendar' && <span className="text-gray-500 ml-1">(캘린더에만 표시)</span>}
           </div>
@@ -302,7 +302,7 @@ export default function EMCoachSchedulePage() {
 
       {viewMode === 'calendar' && (
         <div className="space-y-4">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3">
+          <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3">
             <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-600 mb-2">
               <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -324,7 +324,7 @@ export default function EMCoachSchedulePage() {
           </div>
 
           {searchQuery.trim() ? (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-4 w-full max-w-full">
+            <div className="bg-white rounded-2xl border border-black/[0.07] p-4 w-full max-w-full">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-gray-900">검색 결과 캘린더</h3>
                 <p className="text-xs text-gray-500">&quot;{searchQuery}&quot; {filteredEvents.length}건</p>
@@ -338,7 +338,7 @@ export default function EMCoachSchedulePage() {
               />
             </div>
           ) : selectedCoach ? (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-4 w-full max-w-full">
+            <div className="bg-white rounded-2xl border border-black/[0.07] p-4 w-full max-w-full">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-gray-900">
                   {coaches.find((c) => c.email === selectedCoach)?.name || '실습코치'} 캘린더
@@ -352,7 +352,7 @@ export default function EMCoachSchedulePage() {
               />
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 p-4 w-full max-w-full">
+            <div className="bg-white rounded-2xl border border-black/[0.07] p-4 w-full max-w-full">
               <div className="mb-3">
                 <h3 className="text-sm font-semibold text-gray-900">전체 실습코치 일정</h3>
                 <p className="text-xs text-gray-500">날짜 클릭 시 오른쪽에 일정 표시</p>
@@ -365,7 +365,7 @@ export default function EMCoachSchedulePage() {
 
       {viewMode === 'list' && (
         <div className="space-y-4">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 px-4 py-3 flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-black/[0.07] px-4 py-3 flex items-center justify-between">
             <span className="text-xs font-semibold text-gray-600">이번달 총 일정</span>
             <span className="text-xl font-bold text-gray-900">
               {thisMonthStats.total}
@@ -374,12 +374,12 @@ export default function EMCoachSchedulePage() {
           </div>
 
           {loadingSchedules ? (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 py-12 text-center">
+            <div className="bg-white rounded-2xl border border-black/[0.07] py-12 text-center">
               <div className="animate-spin rounded-full h-8 w-8 border-2 border-gray-200 border-t-gray-600 mx-auto mb-3"></div>
               <div className="text-xs text-gray-500">일정 불러오는 중...</div>
             </div>
           ) : filteredEvents.length === 0 ? (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 py-12 text-center">
+            <div className="bg-white rounded-2xl border border-black/[0.07] py-12 text-center">
               <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
                 <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -388,7 +388,7 @@ export default function EMCoachSchedulePage() {
               <div className="text-xs text-gray-500">{searchQuery ? '검색 결과가 없습니다.' : '일정이 없습니다.'}</div>
             </div>
           ) : (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200/60 overflow-hidden">
+            <div className="bg-white rounded-2xl border border-black/[0.07] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">

@@ -309,7 +309,7 @@ export default function EMRequestPage() {
                   <div
                     key={day}
                     className={`text-center text-sm font-medium py-2 ${
-                      index === 0 ? 'text-red-500' : index === 6 ? 'text-blue-500' : 'text-gray-600'
+                      index === 0 ? 'text-red-500' : index === 6 ? 'text-potens-navy' : 'text-gray-600'
                     }`}
                   >
                     {day}
@@ -342,10 +342,10 @@ export default function EMRequestPage() {
                         rounded-lg transition-all duration-200
                         ${!isCurrentMonth ? 'text-gray-300' : 'text-gray-700'}
                         ${isToday && !isSelected && !hasEvents 
-                          ? 'bg-blue-50 border-2 border-blue-400 font-semibold' 
+                          ? 'bg-[#eef0f8] border-2 border-potens-navy font-semibold' 
                           : ''}
                         ${isSelected 
-                          ? 'bg-blue-600 text-white shadow-md scale-105' 
+                          ? 'bg-potens-navy text-white shadow-md scale-105' 
                           : ''}
                         ${hasEvents && !isSelected && !isToday
                           ? 'bg-white hover:bg-gray-50' 
@@ -405,7 +405,7 @@ export default function EMRequestPage() {
                           key={event.eventId}
                           className={`border rounded-lg p-4 transition-all ${
                             isSelected
-                              ? 'border-blue-500 bg-blue-50'
+                              ? 'border-potens-navy bg-[#eef0f8]'
                               : 'border-gray-200 hover:border-gray-300'
                           }`}
                         >
@@ -414,7 +414,7 @@ export default function EMRequestPage() {
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => handleToggleEvent(event.eventId)}
-                              className="mt-1 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                              className="mt-1 h-4 w-4 text-potens-navy focus:ring-potens-navy border-gray-300 rounded"
                             />
                             <div className="flex-1">
                               <h4 className="font-semibold text-gray-900 mb-1">{event.title}</h4>
@@ -461,7 +461,7 @@ export default function EMRequestPage() {
                     <button
                       onClick={handleCreateRequest}
                       disabled={!canCreateRequest || creating}
-                      className="w-full px-4 py-2 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-2 bg-potens-navy text-white rounded-md font-medium hover:bg-[#0f1a5c] focus:outline-none focus:ring-2 focus:ring-potens-navy disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {creating ? '생성 중...' : '강사 섭외 요청 생성'}
                     </button>
