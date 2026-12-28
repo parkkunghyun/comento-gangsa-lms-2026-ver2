@@ -11,10 +11,9 @@ import {
  * 강의 불가/선호는 "강사일정" 시트, 강사 이름↔이메일은 강사정보·기업교육_외부강사 시트를 사용합니다.
  */
 
+/** "강사및실습코치_섭외-수락/거절율_ver222" 파일 (강사일정 시트와는 다른 파일) */
 const SPREADSHEET_ID = () =>
-  process.env.GOOGLE_CALENDAR_SHEET_SPREADSHEET_ID ||
-  process.env.GOOGLE_RECRUITMENT_LOG_SPREADSHEET_ID ||
-  '1ygeuJ9dIVvbreU2CXTNDXonnew19EjWsJq7FJLMCLW0';
+  process.env.GOOGLE_CALENDAR_SHEET_SPREADSHEET_ID || '1Mo-Y0fIjUdK97G8Y93B_S9VifRcl0pScSrcZfhnDZg0';
 const CALENDAR_SHEET_NAME = () => process.env.GOOGLE_CALENDAR_SHEET_NAME || '캘린더_자동화';
 const PERSONAL_EVENTS_SHEET_NAME = '강사일정';
 
