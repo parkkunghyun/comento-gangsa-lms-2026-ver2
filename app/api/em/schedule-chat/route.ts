@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
-import { runScheduleChat, ChatMessage } from '@/lib/openai-schedule-chat';
+import { runScheduleChat, parseChatHistory } from '@/lib/openai-schedule-chat';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -25,38 +25,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
-    const messages = body.messages as ChatMessage[] | undefined;
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-    let history: ChatMessage[] = Array.isArray(messages)
-      ? messages
-          .filter(
-            (m) =>
-              m &&
-              (m.role === 'user' || m.role === 'assistant') &&
-              typeof m.content === 'string'
-          )
-          .map((m) => ({ role: m.role, content: m.content.trim() }))
-          .filter((m) => m.content.length > 0)
-      : [];
-
-    if (message) {
-      history = [...history, { role: 'user', content: message }];
-    }
-
-    // Gemini contents should start with a user turn
-    while (history.length && history[0].role === 'assistant') {
-      history = history.slice(1);
-    }
-
+    const history = parseChatHistory(await request.json());
     if (!history.length) {
       return NextResponse.json({ error: '메시지를 입력해주세요.' }, { status: 400 });
-    }
-
-    // Keep last N turns to control token use
-    if (history.length > 20) {
-      history = history.slice(-20);
     }
 
     const { answer } = await runScheduleChat(history);

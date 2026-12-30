@@ -170,7 +170,10 @@ async function loadCalendarSheet(): Promise<{ events: EducationEvent[]; syncedAt
 
     const allDay = cell(row, idx.allDay).toUpperCase() === 'Y';
     const endDate = normalizeDate(cell(row, idx.endDate)) || date;
-    const company = cell(row, idx.company) || (/\[([^\]]+)\]/.exec(title)?.[1] ?? '').trim();
+    const bracketCompany =
+      Array.from(title.matchAll(/\[([^\]]+)\]/g), (m) => m[1].trim()).find((s) => s && !s.includes('가섭외')) ?? '';
+    const companyCell = cell(row, idx.company);
+    const company = companyCell && !companyCell.includes('가섭외') ? companyCell : bracketCompany;
     const rowSynced = cell(row, idx.syncedAt);
     if (rowSynced > syncedAt) syncedAt = rowSynced;
 

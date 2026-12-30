@@ -20,6 +20,12 @@ function toStatusFilter(raw: unknown): StatusFilter {
   return raw === 'confirmed' || raw === 'tentative' ? raw : 'all';
 }
 
+/** 가섭외도 일정이 잡힌 것이므로 합계에 넣고, 확정과 나눈 건수를 함께 넘긴다 */
+function statusCounts(events: EducationEvent[]) {
+  const tentative = events.filter((e) => e.tentative).length;
+  return { confirmedCount: events.length - tentative, tentativeCount: tentative };
+}
+
 function matchesStatus(event: EducationEvent, status: StatusFilter): boolean {
   if (status === 'confirmed') return !event.tentative;
   if (status === 'tentative') return event.tentative;
@@ -163,6 +169,7 @@ async function searchEducationEvents(args: Record<string, unknown>) {
     dateFrom: range.from,
     dateTo: range.to,
     total: matched.length,
+    ...statusCounts(matched),
     truncated: matched.length > MAX_EVENTS_RETURNED,
     events: matched.slice(0, MAX_EVENTS_RETURNED).map((e) => summarizeEvent(e, data)),
   };
@@ -186,6 +193,7 @@ async function getInstructorSchedule(args: Record<string, unknown>) {
     dateFrom: range.from,
     dateTo: range.to,
     educationCount: education.length,
+    ...statusCounts(education),
     totalHours: Math.round(education.reduce((sum, e) => sum + eventHours(e), 0) * 10) / 10,
     education: education.slice(0, MAX_EVENTS_RETURNED).map((e) => summarizeEvent(e, data)),
     unavailableDates: Array.from(personalDates(data, instructor, '강의 불가')).filter(inRange).sort(),
@@ -352,10 +360,12 @@ async function aggregateEducation(args: Record<string, unknown>) {
       (!instructor || instructorAttends(e, instructor))
   );
 
-  const groups = new Map<string, { count: number; hours: number }>();
+  const groups = new Map<string, { count: number; confirmed: number; tentative: number; hours: number }>();
   const add = (key: string, e: EducationEvent) => {
-    const g = groups.get(key) || { count: 0, hours: 0 };
+    const g = groups.get(key) || { count: 0, confirmed: 0, tentative: 0, hours: 0 };
     g.count += 1;
+    if (e.tentative) g.tentative += 1;
+    else g.confirmed += 1;
     g.hours += eventHours(e);
     groups.set(key, g);
   };
@@ -374,14 +384,16 @@ async function aggregateEducation(args: Record<string, unknown>) {
   }
 
   const rows = Array.from(groups.entries())
-    .map(([key, g]) => ({ key, count: g.count, hours: Math.round(g.hours * 10) / 10 }))
+    .map(([key, g]) => ({ ...g, key, hours: Math.round(g.hours * 10) / 10 }))
     .sort((a, b) => (groupBy === 'month' ? a.key.localeCompare(b.key) : b.count - a.count));
 
   return {
     dateFrom: range.from,
     dateTo: range.to,
     groupBy,
+    status,
     totalEvents: events.length,
+    ...statusCounts(events),
     groups: rows.slice(0, 60),
   };
 }

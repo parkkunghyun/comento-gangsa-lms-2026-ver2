@@ -4,11 +4,26 @@ import { useEffect, useRef, useState } from 'react';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
-const EXAMPLE_CHIPS = [
-  '10월 28일에 교육 있는 강사님 누구야?',
-  '11월 23일주부터 4주 동안 매주 같은 요일에 가능한 강사',
-  '11월에 교육 제일 많이 나간 강사 순위',
-];
+export interface ScheduleChatConfig {
+  endpoint: string;
+  storageKey: string;
+  subtitle: string;
+  greeting: string;
+  exampleChips: string[];
+}
+
+const EM_CHAT_CONFIG: ScheduleChatConfig = {
+  endpoint: '/api/em/schedule-chat',
+  storageKey: 'em-schedule-chat-position',
+  subtitle: '캘린더·강사 일정 Q&A',
+  greeting:
+    '안녕하세요. 교육·강사 일정을 물어보시면 캘린더 기준으로 찾아드릴게요. 연도를 안 적어주셔도 기본적으로 2027년으로 볼게요. 애매하면 다시 여쭤볼게요.',
+  exampleChips: [
+    '10월 28일에 교육 있는 강사님 누구야?',
+    '11월 23일주부터 4주 동안 매주 같은 요일에 가능한 강사',
+    '11월에 교육 제일 많이 나간 강사 순위',
+  ],
+};
 
 const panelBg = {
   background: 'linear-gradient(165deg, #f3fbf6 0%, #e8f7ef 45%, #f7fcf9 100%)',
@@ -34,7 +49,6 @@ const BUTTON_SIZE = 96;
 const EDGE_MARGIN = 20;
 const PANEL_GAP = 12;
 const DRAG_THRESHOLD = 5;
-const POSITION_STORAGE_KEY = 'em-schedule-chat-position';
 
 type Position = { x: number; y: number };
 
@@ -55,6 +69,10 @@ function defaultPosition(): Position {
 }
 
 export default function EMScheduleChat() {
+  return <ScheduleChat config={EM_CHAT_CONFIG} />;
+}
+
+export function ScheduleChat({ config }: { config: ScheduleChatConfig }) {
   const [position, setPosition] = useState<Position | null>(null);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const [dragging, setDragging] = useState(false);
@@ -67,8 +85,7 @@ export default function EMScheduleChat() {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: 'assistant',
-      content:
-        '안녕하세요. 교육·강사 일정을 물어보시면 캘린더 기준으로 찾아드릴게요. 연도를 안 적어주셔도 기본적으로 올해로 볼게요. 애매하면 다시 여쭤볼게요.',
+      content: config.greeting,
     },
   ]);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -89,7 +106,7 @@ export default function EMScheduleChat() {
   useEffect(() => {
     let initial = defaultPosition();
     try {
-      const saved = localStorage.getItem(POSITION_STORAGE_KEY);
+      const saved = localStorage.getItem(config.storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (typeof parsed?.x === 'number' && typeof parsed?.y === 'number') initial = parsed;
@@ -138,7 +155,7 @@ export default function EMScheduleChat() {
     setPosition((prev) => {
       if (prev) {
         try {
-          localStorage.setItem(POSITION_STORAGE_KEY, JSON.stringify(prev));
+          localStorage.setItem(config.storageKey, JSON.stringify(prev));
         } catch {}
       }
       return prev;
@@ -160,7 +177,7 @@ export default function EMScheduleChat() {
     setSending(true);
 
     try {
-      const res = await fetch('/api/em/schedule-chat', {
+      const res = await fetch(config.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: nextHistory }),
@@ -201,7 +218,7 @@ export default function EMScheduleChat() {
               <p className={`${large ? 'text-base' : 'text-sm'} font-semibold text-[#2d6a4f]`}>
                 일정 도우미
               </p>
-              <p className="text-[10px] text-[#5a8f72]">캘린더·강사 일정 Q&A</p>
+              <p className="text-[10px] text-[#5a8f72]">{config.subtitle}</p>
             </div>
           </div>
           <div className="flex items-center gap-0.5 shrink-0">
@@ -244,7 +261,7 @@ export default function EMScheduleChat() {
                     : 'bg-white/90 text-[#3d5c4a] rounded-bl-md'
                 }`}
               >
-                {m.content}
+                <Linkified text={m.content} />
               </div>
             </div>
           ))}
@@ -255,7 +272,7 @@ export default function EMScheduleChat() {
         </div>
 
         <div className={`flex flex-wrap gap-1.5 ${large ? 'px-6 pb-3' : 'px-3.5 pb-2'}`}>
-          {EXAMPLE_CHIPS.map((chip) => (
+          {config.exampleChips.map((chip) => (
             <button
               key={chip}
               type="button"
@@ -357,6 +374,28 @@ export default function EMScheduleChat() {
             className="w-full h-full rounded-full object-cover pointer-events-none"
           />
         </button>
+      )}
+    </>
+  );
+}
+
+function Linkified({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(https?:\/\/[^\s)]+)/g).map((part, i) =>
+        /^https?:\/\//.test(part) ? (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 break-all hover:opacity-80"
+          >
+            {part.includes('calendar') ? '캘린더에서 보기' : part}
+          </a>
+        ) : (
+          part
+        )
       )}
     </>
   );

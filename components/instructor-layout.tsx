@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import AppShell, { AppLoading, NavItem } from '@/components/app-shell';
+import InstructorScheduleChat from '@/components/instructor-schedule-chat';
 
 interface User {
   role: string;
@@ -62,6 +63,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
       bareHrefs={['/instructor', '/instructor/settlement']}
     >
       {children}
+      <InstructorScheduleChat />
     </AppShell>
   );
 }
